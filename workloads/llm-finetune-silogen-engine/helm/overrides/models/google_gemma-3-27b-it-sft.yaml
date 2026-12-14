@@ -1,16 +1,30 @@
-# aim_fine_tune recipe: recipes/aimfttk/sft/qwen/qwen-3-32b.yaml
-finetuningImage: "amdenterpriseai/aimfttk:0.2.9-rocm7.14"
+# aim_fine_tune recipe: recipes/aimfttk/sft/google/gemma-3-27b-it.yaml
+finetuningImage: "docker.io/amdenterpriseai/aimfttk:0.3.0"
 bucketStorageClient: aws
 
 metadata:
   trainingType: lora
-  hfTokenRequired: false
+  hfTokenRequired: true
   compatibleAccelerators:
+    # MI300X:
+    - "74a1"
+    - "74a9"
+    - "74b5"
+    - "74bd"
+    # MI325X:
+    - "74a5"
+    - "74b9"
+    # MI350X:
+    - "75a0"
+    - "75b0"
+    # MI355X:
+    - "75a3"
+    - "75b3"
     # MI350P:
-    - "0x75a8"
+    - "75a8"
 
 # Canonical model name:
-model: "Qwen/Qwen3-32B"
+model: "google/gemma-3-27b-it"
 
 # Resources:
 downloadsReservedSize: 80Gi
@@ -85,7 +99,7 @@ finetuning_config:
     max_seq_length: 8192
     length_handling: truncate
 
-basemodel: hf://Qwen/Qwen3-32B
+basemodel: hf://google/gemma-3-27b-it
 aimManifest:
-  modelId: "Qwen/Qwen3-32B"
-  aimId: "Qwen/Qwen3-32B"
+  modelId: "google/gemma-3-27b-it"
+  aimId: "google/gemma-3-27b-it"

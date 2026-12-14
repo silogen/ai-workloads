@@ -1,20 +1,34 @@
-# aim_fine_tune recipe: recipes/aimfttk/sft/google/gemma-3-27b-it.yaml
-finetuningImage: "amdenterpriseai/aimfttk:0.2.9-rocm7.14"
+# aim_fine_tune recipe: recipes/aimfttk/sft/meta-llama/llama-3.1-8b-instruct.yaml
+finetuningImage: "docker.io/amdenterpriseai/aimfttk:0.3.0"
 bucketStorageClient: aws
 
 metadata:
-  trainingType: lora
+  trainingType: full
   hfTokenRequired: true
   compatibleAccelerators:
+    # MI300X:
+    - "74a1"
+    - "74a9"
+    - "74b5"
+    - "74bd"
+    # MI325X:
+    - "74a5"
+    - "74b9"
+    # MI350X:
+    - "75a0"
+    - "75b0"
+    # MI355X:
+    - "75a3"
+    - "75b3"
     # MI350P:
-    - "0x75a8"
+    - "75a8"
 
 # Canonical model name:
-model: "google/gemma-3-27b-it"
+model: "meta-llama/Llama-3.1-8B-Instruct"
 
 # Resources:
-downloadsReservedSize: 80Gi
-checkpointsReservedSize: 160Gi
+downloadsReservedSize: 40Gi
+checkpointsReservedSize: 80Gi
 finetuningGpus: 1
 memoryPerGpu: 192
 cpusPerGpu: 8
@@ -62,20 +76,7 @@ finetuning_config:
   batchsize_conf:
     max_per_device_train_batch_size: 1
   peft_conf:
-    peft_type: LORA
-    task_type: CAUSAL_LM
-    peft_kwargs:
-      r: 64
-      lora_alpha: 16.0
-      lora_dropout: 0.05
-      target_modules:
-        - q_proj
-        - k_proj
-        - v_proj
-        - o_proj
-        - up_proj
-        - down_proj
-        - gate_proj
+    peft_type: NO_PEFT
   run_conf:
     model_args:
       torch_dtype: bfloat16
@@ -85,7 +86,7 @@ finetuning_config:
     max_seq_length: 8192
     length_handling: truncate
 
-basemodel: hf://google/gemma-3-27b-it
+basemodel: hf://meta-llama/Llama-3.1-8B-Instruct
 aimManifest:
-  modelId: "google/gemma-3-27b-it"
-  aimId: "google/gemma-3-27b-it"
+  modelId: "meta-llama/Llama-3.1-8B-Instruct"
+  aimId: "meta-llama/Llama-3.1-8B-Instruct"
