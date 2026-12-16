@@ -7,7 +7,7 @@ metadata:
   hfTokenRequired: false
   compatibleAccelerators:
     # MI350P:
-    - "0x75a8"
+    - "75a8"
 
 # Canonical model name:
 model: "Qwen/Qwen3.8-27B"

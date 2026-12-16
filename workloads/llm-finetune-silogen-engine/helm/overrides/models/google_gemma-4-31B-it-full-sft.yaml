@@ -1,28 +1,34 @@
-# aim_fine_tune recipe: recipes/aimfttk/sft/meta-models/muse-glimmer-30b.yaml
-finetuningImage: "amdenterpriseai/aimfttk:0.2.10-rocm7.14"
+# aim_fine_tune recipe: recipes/aimfttk/sft/google/gemma-4-31b-it-full.yaml
+finetuningImage: "docker.io/amdenterpriseai/aimfttk:0.3.0"
 bucketStorageClient: aws
 
 metadata:
-  trainingType: lora
+  trainingType: full
   hfTokenRequired: false
   compatibleAccelerators:
-    # MI350P:
-    - "0x75a8"
+    # MI325X:
+    - "74a5"
+    - "74b9"
+    # MI350X:
+    - "75a0"
+    - "75b0"
+    # MI355X:
+    - "75a3"
+    - "75b3"
 
 # Canonical model name:
-model: "meta-models/Muse-Glimmer-30B"
+model: "google/gemma-4-31B-it"
 
 # Resources:
-downloadsReservedSize: 80Gi
-checkpointsReservedSize: 160Gi
-finetuningGpus: 1
-memoryPerGpu: 192
+downloadsReservedSize: 120Gi
+checkpointsReservedSize: 320Gi
+finetuningGpus: 4
+memoryPerGpu: 64
 cpusPerGpu: 8
 
 # Runtime configuration:
-distributedType: auto-single-process
+distributedType: auto-deepspeed-stage3
 mergeAdapter: false
-mergeAdapterTrainingConfig: true
 
 ### Finetuning config section ###
 finetuning_config:
@@ -63,16 +69,9 @@ finetuning_config:
   batchsize_conf:
     max_per_device_train_batch_size: 1
   peft_conf:
-    peft_type: LORA
-    task_type: CAUSAL_LM
-    peft_kwargs:
-      r: 64
-      lora_alpha: 16.0
-      lora_dropout: 0.05
-      target_modules: ".*\\.language_model.*\\.(q_proj|k_proj|v_proj|o_proj|up_proj|down_proj|gate_proj)"
+    peft_type: NO_PEFT
   run_conf:
     model_args:
-      model_class: AutoModelForImageTextToText
       torch_dtype: bfloat16
       attn_implementation: sdpa
     resume_from_checkpoint: auto
@@ -80,7 +79,7 @@ finetuning_config:
     max_seq_length: 8192
     length_handling: truncate
 
-basemodel: hf://meta-models/Muse-Glimmer-30B
+basemodel: hf://google/gemma-4-31B-it
 aimManifest:
-  modelId: "meta-models/Muse-Glimmer-30B"
-  aimId: "meta-models/Muse-Glimmer-30B"
+  modelId: "google/gemma-4-31B-it"
+  aimId: "google/gemma-4-31B-it"
